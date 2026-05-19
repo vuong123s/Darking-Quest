@@ -66,9 +66,11 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        bool attackPressed = Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0);
+        bool jumpPressed = Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W);
         if(Time.time > nextAttackTime)
         {
-            if(Input.GetKeyDown(KeyCode.Space))
+            if(attackPressed)
             {
                 FindObjectOfType<CameraShake>().Shake();
                 animator.SetTrigger("attack");
@@ -130,7 +132,7 @@ public class Player : MonoBehaviour
         }
 
         // khi nhan nut len
-        if (Input.GetKeyDown(KeyCode.UpArrow) && isGrounded == true)
+        if (jumpPressed && isGrounded == true)
         {
             rb.linearVelocity = Vector2.up * jumpForce;
             source.clip = jumpSound;
@@ -155,7 +157,7 @@ public class Player : MonoBehaviour
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, Mathf.Clamp(rb.linearVelocity.y, -wallSlidingSpeed, float.MaxValue));
         }
 
-        if(Input.GetKeyDown(KeyCode.UpArrow) && wallSliding == true)
+        if(jumpPressed && wallSliding == true)
         {
             wallJumping = true;
             Invoke("SetWallJumpingToFalse", wallJumpTime);//invoke la goi method sau 1 khoang thoi gian=> xong tg nhay thi tuot xuong

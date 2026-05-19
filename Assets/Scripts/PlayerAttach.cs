@@ -18,7 +18,7 @@ public class PlayerAttach : MonoBehaviour
     {
         if(timeBtwAttack<=0)
         {
-            if(Input.GetKey(KeyCode.K))
+            if(Input.GetKey(KeyCode.K) || Input.GetMouseButton(0))
             {
                 camAnim.SetTrigger("shake");
                 playerAnim.SetTrigger("attack");
